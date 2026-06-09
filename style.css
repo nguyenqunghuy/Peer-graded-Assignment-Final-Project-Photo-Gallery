@@ -1,0 +1,149 @@
+/* =========================================
+   Base Styles & Mobile View (Mobile First)
+   ========================================= */
+html {
+    /* Smooth scroll for general users, will be removed for prefers-reduced-motion */
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f8f9fa;
+    color: #333;
+    margin: 0;
+    padding: 20px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+/* 4. Mobile View: 1 Column Grid with 10px gap */
+.gallery {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+figure {
+    background-color: #ffffff;
+    border: 2px solid #dddddd;
+    margin: 0;
+    padding: 15px;
+    text-align: center;
+    border-radius: 8px; /* Default border radius */
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+figure img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 4px;
+    aspect-ratio: 1/1;
+    object-fit: cover;
+}
+
+figure p {
+    margin-top: 15px;
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+/* =========================================
+   Media Query #1: Tablet View (Trigger at 772px)
+   ========================================= */
+@media screen and (min-width: 772px) {
+    /* 5a. Two column grid */
+    .gallery {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    /* 5b. Circular shape for figures */
+    figure {
+        border-radius: 50%;
+        aspect-ratio: 1 / 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: 40px;
+        overflow: hidden;
+    }
+
+    figure img {
+        width: 60%;
+        border-radius: 50%; /* Make images circular to fit nicely inside the circular figure */
+    }
+
+    /* 5c. Set the last figure to take up both columns */
+    figure:last-child {
+        grid-column: 1 / -1;
+    }
+}
+
+/* =========================================
+   Media Query #2: Large Screen View (Trigger e.g., 1024px)
+   ========================================= */
+@media screen and (min-width: 1024px) {
+    /* Revert to standard grid for large screens */
+    .gallery {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    /* Adjust figure layout for large screens */
+    figure {
+        border-radius: 12px;
+        aspect-ratio: auto;
+        display: block;
+        padding: 15px;
+    }
+
+    figure img {
+        width: 100%;
+        border-radius: 8px;
+    }
+
+    figure:last-child {
+        grid-column: auto; /* Reset the last child to take only 1 column */
+    }
+}
+
+/* =========================================
+   Media Query #3: Prefers Reduced Motion
+   ========================================= */
+@media (prefers-reduced-motion: reduce) {
+    /* 7a. Remove scroll behavior */
+    html {
+        scroll-behavior: auto !important;
+    }
+    
+    /* Also remove any CSS transitions globally for accessibility */
+    * {
+        transition: none !important;
+        animation: none !important;
+    }
+}
+
+/* =========================================
+   Media Query #4: Prefers Color Scheme (Dark Mode)
+   ========================================= */
+@media (prefers-color-scheme: dark) {
+    body {
+        background-color: #121212;
+        color: #ffffff;
+    }
+
+    /* 8a, 8b, 8c: Change background, font color, and border for figures */
+    figure {
+        background-color: #2c2c2c; /* 8a. Dark color */
+        color: #ffeb3b; /* 8b. Lighter, yellow-ish color */
+        border-color: #000000; /* 8c. Black border */
+    }
+
+    figure p {
+        color: #ffeb3b; /* Ensure paragraph text also turns yellow-ish */
+    }
+}
